@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ultimate Money Toolkit by Ratananannnn(OPB)</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Prompt for a premium, comfortable look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Prompt', sans-serif; background-color: #f8fafc; color: #1e293b; -webkit-tap-highlight-color: transparent; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .input-premium { width: 100%; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 1.25rem; padding: 0.85rem 1.25rem; font-weight: 500; outline: none; transition: all 0.25s; font-size: 1rem; color: #0f172a; }
+        .input-premium:focus { border-color: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1); background-color: #ffffff; }
+        
+        .tab-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0.85rem 0.5rem; border-radius: 1.25rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; min-width: 65px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .tab-active { background-color: #10b981; color: white; box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3); transform: translateY(-2px); }
+        .tab-inactive { color: #64748b; background-color: transparent; }
+        .tab-inactive:hover { background-color: #f1f5f9; color: #1e293b; }
+        
+        #screen-loading, #screen-auth, #screen-app, #screen-admin { display: none; }
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .modal-overlay { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); }
+        .star-spin { display: inline-block; animation: starRotate 4s linear infinite; color: #fbbf24; }
+        @keyframes starRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        
+        .animate-danger { animation: dangerPulse 1.5s infinite; }
+        @keyframes dangerPulse { 0%, 100% { opacity: 1; color: #ef4444; } 50% { opacity: 0.6; color: #b91c1c; } }
+        
+        .card-shadow { box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03); }
+    </style>
+</head>
+<body class="pb-40 text-slate-800">
+
+    <!-- ================= LOADING SCREEN ================= -->
+    <div id="screen-loading" class="min-h-screen flex flex-col items-center justify-center bg-white text-emerald-600 font-bold text-center p-6">
+        <div class="relative w-20 h-20 flex items-center justify-center mb-6 text-emerald-600">
+            <i class="fa-solid fa-shield-halved text-5xl absolute animate-ping opacity-20"></i>
+            <i class="fa-solid fa-shield-halved text-5xl relative"></i>
+        </div>
+        <p class="animate-pulse text-xs tracking-widest uppercase text-slate-400 font-bold">Ratananannnn (OPB) System</p>
+    </div>
+
+    <!-- ================= AUTH SCREEN ================= -->
+    <div id="screen-auth" class="min-h-screen bg-slate-900 flex items-center justify-center p-6 relative overflow-hidden">
+        <div class="absolute top-[-20%] left-[-20%] w-[80%] h-[80%] bg-emerald-600/10 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-20%] right-[-20%] w-[80%] h-[80%] bg-blue-600/10 rounded-full blur-[120px]"></div>
+        
+        <div class="w-full max-w-md bg-white rounded-[40px] p-12 shadow-2xl relative z-10 fade-in text-center text-slate-800">
+            <div class="w-20 h-20 bg-emerald-600 rounded-[24px] flex items-center justify-center text-white mx-auto mb-8 shadow-xl shadow-emerald-200">
+                <i class="fa-solid fa-shield-halved text-3xl"></i>
+            </div>
+            <h1 class="text-3xl font-bold text-slate-900 leading-tight tracking-tight uppercase">Money Toolkit</h1>
+            <p class="text-xs text-slate-500 mt-2 font-medium uppercase tracking-wide mb-10">Stop Money Leak Toolkit by OPB</p>
+            
+            <div class="space-y-5 text-left">
+                <div>
+                    <label class="text-xs font-medium text-slate-500 uppercase ml-2 tracking-wide mb-2 block">Nickname</label>
+                    <input type="text" id="reg-name" class="input-premium" placeholder="ระบุชื่อเล่นของคุณ">
+                </div>
+                <div>
+                    <label class="text-xs font-medium text-slate-500 uppercase ml-2 tracking-wide mb-2 block">Email Address</label>
+                    <input type="email" id="reg-email" class="input-premium" placeholder="your@email.com">
+                </div>
+                <button id="btn-register-action" class="w-full bg-slate-800 text-white py-4 rounded-[20px] font-bold uppercase text-sm shadow-xl mt-6 active:scale-95 transition-all tracking-wide hover:bg-slate-700">
+                    เริ่มใช้งานระบบฟรี
+                </button>
+            </div>
+            <div class="mt-10 opacity-20 hover:opacity-100 transition-opacity">
+                <button id="btn-admin-access" class="text-[10px] uppercase font-bold tracking-widest text-slate-500">Admin Access</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ADMIN SCREEN ================= -->
+    <div id="screen-admin" class="min-h-screen bg-slate-50 p-6">
+        <div class="bg-white rounded-[32px] p-10 border shadow-xl max-w-xl mx-auto space-y-6 mt-12 fade-in text-slate-800">
+            <div class="flex justify-between items-center mb-4">
+                <h1 class="font-bold text-2xl tracking-tight uppercase">Admin Control</h1>
+                <button id="btn-admin-close" class="bg-red-50 text-red-500 px-6 py-2 rounded-full text-xs font-bold uppercase tracking-wide active:scale-95">Close</button>
+            </div>
+            <div class="grid grid-cols-1 gap-6">
+                <div>
+                    <label class="text-xs text-slate-500 font-bold uppercase tracking-wide ml-1">Setup Fee (Baht)</label>
+                    <input type="number" id="admin-price" class="input-premium font-bold text-emerald-600 text-xl mt-1 outline-none">
+                </div>
+                <div>
+                    <label class="text-xs text-slate-500 font-bold uppercase tracking-wide ml-1">Google Sheet Webhook URL</label>
+                    <input type="text" id="admin-webhook" class="input-premium text-sm text-slate-600 mt-1 outline-none" placeholder="https://script.google.com/macros/s/...">
+                </div>
+            </div>
+            <button id="btn-admin-save" class="w-full bg-emerald-600 text-white py-4 rounded-[20px] font-bold shadow-xl uppercase tracking-wide text-sm mt-4">
+                Save System Config
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= MAIN APP SCREEN ================= -->
+    <div id="screen-app" class="fade-in">
+        <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-slate-100 flex justify-between items-center shadow-sm">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-emerald-100">
+                    <i class="fa-solid fa-shield-halved text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-sm uppercase tracking-tight text-slate-900 leading-none">Money Toolkit</h1>
+                    <p class="text-[11px] font-medium text-emerald-600 uppercase tracking-wide mt-1">สวัสดีคุณ <span id="header-user-name" class="display-user-name">...</span></p>
+                </div>
+            </div>
+            <div id="badge-premium" class="px-5 py-2 rounded-full text-[11px] font-semibold border tracking-wide bg-slate-100 text-slate-500 border-slate-200 uppercase transition-all">
+                Guest Mode
+            </div>
+        </nav>
+
+        <main class="max-w-xl mx-auto px-6 mt-8">
+            <!-- Dashboard Executive Summary Card -->
+            <div class="bg-slate-800 rounded-[40px] p-10 text-white shadow-2xl mb-10 relative overflow-hidden">
+                <div class="relative z-10 flex flex-col sm:flex-row justify-between items-center sm:items-start mb-10 gap-6 text-center sm:text-left">
+                    <div>
+                        <p class="text-xs font-semibold text-emerald-400 uppercase tracking-wide opacity-90">Health Score</p>
+                        <h2 class="text-6xl font-bold mt-2 tracking-tight" id="dash-score-container">
+                            <span id="dash-score">0</span><span id="dash-score-sym" class="text-3xl ml-1">%</span>
+                        </h2>
+                        <div id="trial-countdown" class="hidden mt-4 inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-300 px-4 py-1.5 rounded-full text-[11px] font-medium border border-emerald-500/30">
+                            <i class="fa-solid fa-clock animate-pulse text-[10px]"></i> เหลือเวลาทดลองใช้ <span id="trial-time-left">...</span>
+                        </div>
+                    </div>
+                    <div class="text-center sm:text-right">
+                        <p class="text-xs text-slate-300 font-semibold uppercase tracking-wide">Net Cashflow</p>
+                        <p id="dash-net" class="text-3xl font-bold text-emerald-400 mt-2 tracking-tight">฿ 0</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 mb-8 relative z-10 text-slate-100">
+                    <div class="bg-white/10 rounded-[24px] p-5 border border-white/5 backdrop-blur-sm text-center">
+                        <p class="text-[11px] text-slate-300 uppercase font-medium tracking-wide mb-2">เงินรั่วไหลรวม/เดือน</p>
+                        <p class="text-2xl font-bold text-red-300 tracking-tight">฿ <span id="dash-leak">0</span></p>
+                    </div>
+                    <div class="bg-white/10 rounded-[24px] p-5 border border-white/5 backdrop-blur-sm text-center">
+                        <p class="text-[11px] text-slate-300 uppercase font-medium tracking-wide mb-2">ภาระหนี้ DSR</p>
+                        <p id="dash-dsr" class="text-2xl font-bold text-emerald-300 tracking-tight">0%</p>
+                    </div>
+                </div>
+                
+                <button id="btn-open-record" onclick="window.openRecord()" class="hidden w-full bg-emerald-500 hover:bg-emerald-400 text-slate-900 py-4 rounded-[20px] font-semibold text-xs uppercase tracking-wide transition-all shadow-xl shadow-emerald-500/20 relative z-10">
+                    <i class="fa-solid fa-pen-to-square mr-2"></i> บันทึกผลรายเดือน
+                </button>
+                
+                <div class="absolute -right-20 -top-20 w-72 h-72 bg-emerald-500/10 rounded-full blur-[80px] pointer-events-none"></div>
+                <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-blue-500/10 rounded-full blur-[80px] pointer-events-none"></div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="flex gap-2 mb-10 bg-white p-2.5 rounded-[24px] border border-slate-200 shadow-sm overflow-x-auto no-scrollbar text-slate-800">
+                <button onclick="window.switchTab('audit')" id="tabbtn-audit" class="tab-btn tab-active"><i class="fa-solid fa-chart-pie text-xl mb-1"></i> Audit</button>
+                <button onclick="window.switchTab('allocation')" id="tabbtn-allocation" class="tab-btn tab-inactive relative"><span class="badge-lock hidden absolute top-1 right-2 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span><i class="fa-solid fa-layer-group text-xl mb-1"></i> จัดสรร</button>
+                <button onclick="window.switchTab('tracking')" id="tabbtn-tracking" class="tab-btn tab-inactive relative"><span class="badge-lock hidden absolute top-1 right-2 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span><i class="fa-solid fa-chart-line text-xl mb-1"></i> ติดตามผล</button>
+                <button onclick="window.switchTab('ai')" id="tabbtn-ai" class="tab-btn tab-inactive relative"><span class="badge-lock hidden absolute top-1 right-2 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span><i class="fa-solid fa-robot text-xl mb-1"></i> AI โค้ช</button>
+                <button onclick="window.switchTab('wealth')" id="tabbtn-wealth" class="tab-btn tab-inactive relative"><span class="badge-lock hidden absolute top-1 right-2 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span><i class="fa-solid fa-wand-magic-sparkles text-xl mb-1"></i> อนาคต</button>
+            </div>
+
+            <!-- TAB 1: AUDIT -->
+            <div id="tabcontent-audit" class="space-y-8 fade-in text-slate-800">
+                <div class="bg-white rounded-[32px] p-8 card-shadow border border-slate-200 space-y-8">
+                    <h3 class="font-bold text-base uppercase tracking-wide text-slate-600 flex items-center gap-3"><i class="fa-solid fa-wallet text-emerald-500 text-lg"></i> 1. รายได้และภาระคงที่</h3>
+                    <div class="bg-slate-50 p-6 rounded-[24px] border border-slate-100">
+                        <label class="text-[11px] font-semibold text-slate-500 uppercase mb-2 block tracking-wide text-center">Net Monthly Income</label>
+                        <div class="relative">
+                            <span class="absolute left-0 top-1/2 -translate-y-1/2 text-2xl font-semibold text-emerald-600">฿</span>
+                            <input type="number" id="inp-income" class="w-full bg-transparent text-4xl font-bold text-emerald-600 data-input text-center outline-none" placeholder="0">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-[11px] font-medium text-slate-500 mb-1 block ml-2">บ้าน/หอ/คอนโด</label>
+                            <input type="number" id="inp-home" placeholder="0" class="input-premium data-input text-center text-sm">
+                        </div>
+                        <div>
+                            <label class="text-[11px] font-medium text-slate-500 mb-1 block ml-2">ผ่อนรถ/เดินทาง</label>
+                            <input type="number" id="inp-car" placeholder="0" class="input-premium data-input text-center text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-[11px] font-medium text-red-400 mb-1 block ml-2">หนี้บัตรเครดิต</label>
+                            <input type="number" id="inp-debt-credit" placeholder="0" class="input-premium border-red-100 text-red-500 data-input text-center font-semibold text-sm">
+                        </div>
+                        <div>
+                            <label class="text-[11px] font-medium text-red-400 mb-1 block ml-2">หนี้สินเชื่อบุคคล</label>
+                            <input type="number" id="inp-debt-personal" placeholder="0" class="input-premium border-red-100 text-red-500 data-input text-center font-semibold text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-[32px] p-8 card-shadow border border-slate-200 space-y-6">
+                    <h3 class="font-bold text-base uppercase tracking-wide text-slate-600 flex items-center gap-3"><i class="fa-solid fa-basket-shopping text-blue-500 text-lg"></i> 2. รายจ่ายแปรผัน (Living)</h3>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div>
+                            <label class="text-[11px] font-medium text-slate-500 mb-1 block ml-2">งบกินหลักต่อเดือน</label>
+                            <input type="number" id="inp-food" placeholder="0" class="input-premium data-input text-center font-semibold">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-[11px] font-medium text-slate-500 mb-1 block ml-2">ค่าน้ำ/ไฟ</label>
+                                <input type="number" id="inp-util-water" placeholder="0" class="input-premium data-input text-center text-sm">
+                            </div>
+                            <div>
+                                <label class="text-[11px] font-medium text-slate-500 mb-1 block ml-2">โทรศัพท์/เน็ต</label>
+                                <input type="number" id="inp-util-phone" placeholder="0" class="input-premium data-input text-center text-sm">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-[32px] p-8 card-shadow border border-slate-200 space-y-6">
+                    <h3 class="font-bold text-base text-red-500 uppercase tracking-wide flex items-center gap-3"><i class="fa-solid fa-droplet-slash text-red-500 text-lg"></i> 3. จุดรั่วไหลที่ต้องอุด</h3>
+                    <div class="space-y-4">
+                        <div class="bg-slate-50 p-6 rounded-[24px] border border-slate-100 flex justify-between items-center transition-all hover:bg-white">
+                            <div class="flex-1">
+                                <span class="text-sm font-semibold text-slate-700">☕ กาแฟ & เครื่องดื่ม</span>
+                                <div class="grid grid-cols-2 gap-3 mt-3">
+                                    <input type="number" id="inp-coffee-p" placeholder="฿ / แก้ว" class="input-premium py-2 data-input text-center text-sm bg-white border-slate-200 outline-none">
+                                    <input type="number" id="inp-coffee-f" placeholder="วัน/สัปดาห์" class="input-premium py-2 data-input text-center text-sm bg-white border-slate-200 outline-none">
+                                </div>
+                            </div>
+                            <div class="text-right ml-4 min-w-[80px]">
+                                <span class="text-xs font-bold text-red-500 block tracking-tight">฿ <span id="res-coffee-val">0</span></span>
+                                <span class="text-[10px] font-medium text-slate-400 uppercase tracking-wide">per month</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-6 rounded-[24px] border border-slate-100 flex justify-between items-center transition-all hover:bg-white">
+                            <div class="flex-1">
+                                <span class="text-sm font-semibold text-slate-700">🛍️ ช้อปปิ้งออนไลน์</span>
+                                <div class="grid grid-cols-2 gap-3 mt-3">
+                                    <input type="number" id="inp-shop-p" placeholder="เฉลี่ย/ครั้ง" class="input-premium py-2 data-input text-center text-sm bg-white border-slate-200 outline-none">
+                                    <input type="number" id="inp-shop-f" placeholder="ครั้ง/เดือน" class="input-premium py-2 data-input text-center text-sm bg-white border-slate-200 outline-none">
+                                </div>
+                            </div>
+                            <div class="text-right ml-4 min-w-[80px]">
+                                <span class="text-xs font-bold text-red-500 block tracking-tight">฿ <span id="res-shop-val">0</span></span>
+                                <span class="text-[10px] font-medium text-slate-400 uppercase tracking-wide">per month</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-slate-50 p-5 rounded-[24px] border border-slate-100 text-center flex flex-col justify-center">
+                                <span class="text-[11px] font-semibold text-slate-600 uppercase block mb-1 tracking-wide">🎫 หวย / สลากฯ</span>
+                                <span class="text-[10px] font-medium text-slate-400 block mb-3">(ลุ้นโชคต่อเดือน)</span>
+                                <input type="number" id="inp-lottery-p" placeholder="ต่องวด" class="input-premium py-2 data-input text-center text-sm bg-white border-slate-200 outline-none">
+                            </div>
+                            <div class="bg-slate-50 p-5 rounded-[24px] border border-slate-100 text-center flex flex-col justify-center">
+                                <span class="text-[11px] font-semibold text-slate-600 uppercase block mb-1 tracking-wide">📺 Subscriptions</span>
+                                <span class="text-[10px] font-medium text-slate-400 block mb-3">(Netflix, YouTube)</span>
+                                <input type="number" id="inp-subs-p" placeholder="รวมรายเดือน" class="input-premium py-2 data-input text-center text-sm bg-white border-slate-200 outline-none">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: ALLOCATION -->
+            <div id="tabcontent-allocation" class="hidden space-y-8 fade-in text-slate-800">
+                <div class="bg-white rounded-[40px] p-8 card-shadow border border-slate-100">
+                    <h3 class="font-bold text-xl mb-8 flex items-center gap-3 uppercase"><i class="fa-solid fa-scale-balanced text-emerald-500 text-2xl"></i> เปรียบเทียบ 50/30/20</h3>
+                    <div class="space-y-10" id="allocation-bucket-container"></div>
+                </div>
+            </div>
+
+            <!-- TAB 3: TRACKING (4-QUADRANT) -->
+            <div id="tabcontent-tracking" class="hidden space-y-8 fade-in text-slate-800">
+                <div class="bg-white rounded-[40px] p-8 card-shadow border border-slate-100">
+                    <h3 class="font-bold text-xl mb-6 uppercase text-center">แนวโน้มพฤติกรรมจริง</h3>
+                    <div id="tracking-stats-summary" class="grid grid-cols-2 gap-4 mb-10"></div>
+                    <div class="grid grid-cols-2 gap-4 sm:gap-6">
+                        <div class="bg-slate-50 p-5 rounded-[24px] border border-slate-100 text-center">
+                            <h4 class="text-[10px] font-semibold text-slate-500 uppercase mb-4 tracking-wide">1. ภาระหนี้คงที่</h4>
+                            <div id="graph-fixed" class="h-32 relative w-full"></div>
+                        </div>
+                        <div class="bg-red-50/50 p-5 rounded-[24px] border border-red-100 text-center">
+                            <h4 class="text-[10px] font-semibold text-red-500 uppercase mb-4 tracking-wide">2. เงินรั่วไหล</h4>
+                            <div id="graph-leaks" class="h-32 relative w-full"></div>
+                        </div>
+                        <div class="bg-blue-50/50 p-5 rounded-[24px] border border-blue-100 text-center">
+                            <h4 class="text-[10px] font-semibold text-blue-500 uppercase mb-4 tracking-wide">3. รายจ่ายแปรผัน</h4>
+                            <div id="graph-living" class="h-32 relative w-full"></div>
+                        </div>
+                        <div class="bg-emerald-50/50 p-5 rounded-[24px] border border-emerald-100 text-center">
+                            <h4 class="text-[10px] font-semibold text-emerald-600 uppercase mb-4 tracking-wide">4. เงินออมจริง</h4>
+                            <div id="graph-savings" class="h-32 relative w-full"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: AI COACH -->
+            <div id="tabcontent-ai" class="hidden fade-in space-y-8">
+                <div class="bg-slate-800 rounded-[40px] p-8 shadow-2xl relative border border-white/5">
+                    <div class="flex items-center gap-5 mb-8 relative z-10 text-white">
+                        <div class="w-14 h-14 bg-emerald-500/20 text-emerald-400 rounded-[20px] flex items-center justify-center text-2xl border border-emerald-500/20 shadow-inner"><i class="fa-solid fa-robot"></i></div>
+                        <div>
+                            <h3 class="font-bold text-xl tracking-tight">AI Financial Coach</h3>
+                            <p class="text-[11px] text-slate-300 font-medium uppercase tracking-wide mt-1">Personalized Analysis</p>
+                        </div>
+                    </div>
+                    <div id="ai-content" class="relative z-10 space-y-6">
+                        <div id="ai-summary-status" class="inline-flex items-center gap-3 px-4 py-2 rounded-xl text-[11px] font-semibold uppercase tracking-wide bg-white/10 border border-white/20 text-white"></div>
+                        <div class="bg-white/5 rounded-[24px] p-6 border border-white/10 backdrop-blur-md text-white"><p id="ai-main-advice" class="text-sm leading-relaxed font-light"></p></div>
+                        <div id="ai-action-items" class="space-y-3 pt-2 text-white"></div>
+                    </div>
+                    <i class="fa-solid fa-microchip absolute -bottom-10 -right-10 text-[150px] opacity-5 text-white"></i>
+                </div>
+            </div>
+
+            <!-- TAB 5: WEALTH -->
+            <div id="tabcontent-wealth" class="hidden fade-in space-y-8 text-center text-white">
+                <div class="bg-emerald-700 rounded-[40px] p-10 shadow-2xl relative overflow-hidden">
+                    <h3 class="text-xl font-bold mb-3 uppercase tracking-wide opacity-90">พลังของการลงทุน (10%)</h3>
+                    <p class="text-[13px] opacity-80 leading-relaxed mb-8 px-2 font-light">หากคุณลงทุน 10% ของรายได้ต่อเดือน (฿ <span id="wealth-invest-amount">0</span>/เดือน) ต่อเนื่อง 10 ปี นี่คือสิ่งที่คุณจะได้รับ:</p>
+                    <div class="space-y-4 relative z-10 text-left">
+                        <div class="bg-white/10 p-5 rounded-[24px] border border-white/20 shadow-sm">
+                            <div class="flex justify-between items-center mb-1"><span class="text-[11px] font-medium text-emerald-100 uppercase tracking-wide">สลากออมทรัพย์ (3%)</span></div>
+                            <h4 class="text-2xl font-bold tracking-tight" id="wealth-low">฿ 0</h4>
+                        </div>
+                        <div class="bg-white/10 p-5 rounded-[24px] border border-white/20 shadow-sm">
+                            <div class="flex justify-between items-center mb-1"><span class="text-[11px] font-medium text-amber-200 uppercase tracking-wide">กองทุนดัชนี (7%)</span></div>
+                            <h4 class="text-3xl font-bold text-amber-300 tracking-tight" id="wealth-med">฿ 0</h4>
+                        </div>
+                        <div class="bg-white/10 p-5 rounded-[24px] border border-white/20 shadow-sm">
+                            <div class="flex justify-between items-center mb-1"><span class="text-[11px] font-medium text-blue-200 uppercase tracking-wide">หุ้นเทคโนโลยี (10%)</span></div>
+                            <h4 class="text-2xl font-bold text-blue-300 tracking-tight" id="wealth-high">฿ 0</h4>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chart-line absolute -bottom-10 -right-10 text-[180px] opacity-5"></i>
+                </div>
+            </div>
+
+            <!-- PREMIUM LOCK OVERLAY -->
+            <div id="premium-locked-overlay" class="hidden fade-in text-slate-800">
+                <div class="bg-white/80 backdrop-blur-xl p-10 text-center rounded-[40px] border border-slate-200 shadow-2xl">
+                    <div class="w-20 h-20 bg-slate-800 text-white rounded-[24px] flex items-center justify-center mx-auto mb-6 shadow-xl animate-bounce">
+                        <i class="fa-solid fa-lock text-3xl text-emerald-400"></i>
+                    </div>
+                    <h4 class="font-bold text-2xl leading-tight uppercase tracking-tight">Premium CEO Pack</h4>
+                    <p class="text-[13px] text-slate-500 mt-4 mb-8 leading-relaxed px-4">ติดตามกราฟแนวโน้มพฤติกรรมจริง 4 มิติ, วิเคราะห์ทางแก้หนี้ และคำนวณโอกาสมั่งคั่งรายบุคคล</p>
+                    <button onclick="window.openPaywall()" class="w-full bg-emerald-600 text-white py-5 rounded-[24px] font-bold text-sm uppercase tracking-wide shadow-xl shadow-emerald-200 active:scale-95 transition-all">
+                        Unlock Premium (฿ <span class="display-price">199</span>)
+                    </button>
+                </div>
+            </div>
+            
+            <footer class="mt-20 text-center opacity-40 pb-10 tracking-[0.2em] uppercase text-[10px] font-bold text-slate-500">Ratananannnn(OPB)</footer>
+        </main>
+    </div>
+
+    <!-- RECORD MODAL -->
+    <div id="modal-record" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-6 modal-overlay text-slate-800">
+        <div class="bg-white w-full max-w-sm rounded-[40px] p-8 shadow-2xl relative">
+            <button onclick="window.closeRecord()" class="absolute right-8 top-8 text-slate-400 hover:text-slate-700 transition-colors"><i class="fa-solid fa-circle-xmark text-2xl"></i></button>
+            <h3 class="font-bold text-xl text-center uppercase tracking-wide mb-6">บันทึกผลงาน</h3>
+            <div class="space-y-5">
+                <div>
+                    <label class="text-[11px] font-medium text-slate-500 uppercase tracking-wide block ml-1 mb-2">ระบุเดือนที่บันทึก</label>
+                    <input type="month" id="rec-date" class="input-premium py-3 text-sm font-semibold border-slate-200">
+                </div>
+                <div class="bg-slate-50 p-5 rounded-[24px] border border-slate-100 text-left space-y-3">
+                    <p class="text-[10px] font-semibold text-slate-400 uppercase mb-2 tracking-wide text-center">Summary from Audit</p>
+                    <div class="flex justify-between text-xs text-slate-600 font-medium"><span>1. ภาระหนี้คงที่:</span><span class="font-bold text-slate-800" id="rec-fixed-val">฿ 0</span></div>
+                    <div class="flex justify-between text-xs text-slate-600 font-medium"><span>2. รายจ่ายกินอยู่:</span><span class="font-bold text-slate-800" id="rec-living-val">฿ 0</span></div>
+                    <div class="flex justify-between text-xs text-slate-600 font-medium"><span>3. เงินรั่วไหลรวม:</span><span class="font-bold text-slate-800" id="rec-leak-val">฿ 0</span></div>
+                </div>
+                <div>
+                    <label class="text-[11px] font-semibold text-emerald-600 uppercase tracking-wide block ml-1 mb-2">4. ยอดเงินออมจริงเดือนนี้</label>
+                    <input type="number" id="rec-savings-actual" placeholder="ออมจริงๆ ไปเท่าไหร่?" class="input-premium py-4 text-xl font-bold text-emerald-600 bg-emerald-50 border-emerald-100">
+                </div>
+                <button id="btn-save-record-confirm-action" onclick="window.saveRecord()" class="w-full bg-slate-800 text-white py-5 rounded-[20px] font-bold uppercase text-xs shadow-xl mt-2 active:scale-95 transition-all tracking-wide">บันทึกข้อมูลถาวร</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAYWALL MODAL -->
+    <div id="modal-paywall" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-6 modal-overlay text-slate-800">
+        <div class="bg-white w-full max-w-sm rounded-[40px] p-10 shadow-2xl relative text-center">
+            <button onclick="window.closePaywall()" class="absolute right-8 top-8 text-slate-400 bg-slate-50 w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs hover:bg-slate-100 transition-colors">X</button>
+            <div class="w-16 h-16 bg-emerald-600 text-white rounded-[24px] flex items-center justify-center mx-auto mb-6 shadow-xl shadow-emerald-200"><i class="fa-solid fa-crown text-2xl"></i></div>
+            <h3 class="font-bold text-2xl leading-tight tracking-tight uppercase">ปลดล็อก Master Toolkit</h3>
+            <div class="bg-slate-50 rounded-[24px] p-6 mt-6 mb-8 border text-left space-y-3 shadow-inner">
+                <div class="flex justify-between items-center font-medium tracking-tight"><span class="text-xs uppercase tracking-wide text-slate-500">ค่าปลดล็อกระบบ</span><span class="text-lg font-bold text-slate-800">฿ <span class="display-price">199</span></span></div>
+                <div class="flex justify-between items-center"><span class="text-[10px] text-emerald-600 font-semibold bg-emerald-100/50 px-3 py-1.5 rounded-lg uppercase tracking-wide">จ่ายครั้งเดียว ใช้งานตลอดชีพ!</span></div>
+            </div>
+            <button id="btn-line-link-action" class="w-full bg-[#00b900] text-white py-4 rounded-[20px] font-bold text-sm flex items-center justify-center gap-3 shadow-xl active:scale-95 transition-all">
+                <i class="fa-brands fa-line text-xl"></i> ทัก LINE สมัครสมาชิก
+            </button>
+            <button id="btn-trial-action" class="w-full bg-slate-100 text-slate-500 py-3 rounded-[20px] font-semibold text-[11px] active:scale-95 transition-all mt-4 tracking-wide hover:bg-slate-200">
+                🛠️ ทดลองใช้ Premium (ฟรี 1 วัน)
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT (The Core Engine) ================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+
+        // Global Variable Config
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const appInst = initializeApp(firebaseConfig);
+        const authInst = getAuth(appInst);
+        const dbInst = getFirestore(appInst);
+        const appCollId = typeof __app_id !== 'undefined' ? __app_id : 'ratananannnn-saas-v10';
+
+        // Internal State
+        let userObj = null;
+        let profile = { name: '', email: '', isRegistered: false, isPremium: false, trialExpiry: null, hasUsedTrial: false, income: 30000, fixedDebtCredit: 0, fixedDebtPersonal: 0, fixedHome: 8000, fixedCar: 0, food: 6000, utilWater: 1500, utilPhone: 500, coffeePrice: 60, coffeeFreq: 5, shopPrice: 500, shopFreq: 4, lotteryPrice: 0, subsPrice: 0 };
+        let historyData = [];
+        let configData = { price: 199, lineLink: "https://lin.ee/LqUgmrU", googleSheetWebhook: "" };
+        let activeTab = 'audit';
+
+        // --- Core Utility Functions (Hoisted) ---
+        
+        function safeNum(val) {
+            const n = Number(val);
+            return isNaN(n) ? 0 : n;
+        }
+
+        function formatMoney(num) {
+            return Math.round(num).toLocaleString('en-US');
+        }
+
+        function checkRoute() {
+            document.getElementById('screen-loading').style.display = 'none';
+            const scrAuth = document.getElementById('screen-auth');
+            const scrApp = document.getElementById('screen-app');
+            const scrAdmin = document.getElementById('screen-admin');
+            if (!profile.isRegistered) { 
+                scrAuth.style.display = 'flex'; scrApp.style.display = 'none'; scrAdmin.style.display = 'none'; 
+            } else { 
+                scrAuth.style.display = 'none'; scrApp.style.display = 'block'; scrAdmin.style.display = 'none'; 
+            }
+        }
+
+        async function checkTrialStatus() {
+            if (profile.isPremium && profile.trialExpiry) {
+                if (Date.now() > profile.trialExpiry) {
+                    profile.isPremium = false;
+                    profile.trialExpiry = null;
+                    if (userObj) {
+                        await setDoc(doc(dbInst, 'artifacts', appCollId, 'users', userObj.uid, 'data', 'profile'), { isPremium: false, trialExpiry: null }, { merge: true });
+                        alert("⚠️ สิทธิ์ทดลองใช้งาน 1 วันของคุณหมดอายุแล้ว");
+                        window.location.reload();
+                    }
+                }
+            }
+        }
+
+        function calculateDashboard() {
+            // Calculating Leaks
+            const mC = (safeNum(profile.coffeePrice) * safeNum(profile.coffeeFreq) * 4.3);
+            const mS = (safeNum(profile.shopPrice) * safeNum(profile.shopFreq));
+            const mLottery = (safeNum(profile.lotteryPrice) * 2);
+            const mSubs = safeNum(profile.subsPrice);
+            
+            if(document.getElementById('res-coffee-val')) document.getElementById('res-coffee-val').innerText = formatMoney(mC);
+            if(document.getElementById('res-shop-val')) document.getElementById('res-shop-val').innerText = formatMoney(mS);
+            
+            // Calculating Fixed and Living
+            const cF = safeNum(profile.fixedCar) + safeNum(profile.fixedDebtCredit) + safeNum(profile.fixedDebtPersonal);
+            const cL = safeNum(profile.food) + safeNum(profile.utilWater) + safeNum(profile.utilPhone);
+            const cFixedFull = safeNum(profile.fixedHome) + cF;
+            const mLkTotal = mC + mS + mLottery + mSubs;
+            
+            const inc = safeNum(profile.income);
+            const netVal = inc - (cFixedFull + cL + mLkTotal);
+            const healthScore = inc > 0 ? Math.round((netVal / inc) * 100) : 0;
+            
+            // Updating Health Score & Net
+            const scoreEl = document.getElementById('dash-score');
+            const sym = document.getElementById('dash-score-sym');
+            if(scoreEl && sym) {
+                scoreEl.innerText = healthScore;
+                if(healthScore < 0) { 
+                    scoreEl.parentElement.className = "text-6xl font-bold mt-1 tracking-tight text-red-500 animate-danger"; 
+                    sym.className = "text-3xl text-red-500 animate-danger ml-1";
+                } else if(healthScore < 10) { 
+                    scoreEl.parentElement.className = "text-6xl font-bold mt-1 tracking-tight text-amber-400"; 
+                    sym.className = "text-3xl text-amber-400 ml-1";
+                } else { 
+                    scoreEl.parentElement.className = "text-6xl font-bold mt-1 tracking-tight text-emerald-400"; 
+                    sym.className = "text-3xl text-emerald-400 ml-1";
+                }
+            }
+            if(document.getElementById('dash-net')) { 
+                document.getElementById('dash-net').innerText = `฿ ${formatMoney(netVal)}`; 
+                document.getElementById('dash-net').className = `text-3xl font-bold mt-2 tracking-tight ${netVal < 0 ? 'text-red-400 animate-danger' : 'text-emerald-400'}`; 
+            }
+            if(document.getElementById('dash-leak')) document.getElementById('dash-leak').innerText = formatMoney(mLkTotal);
+            if(document.getElementById('dash-dsr')) { 
+                const dsr = inc > 0 ? Math.round((cFixedFull / inc) * 100) : 0; 
+                document.getElementById('dash-dsr').innerText = dsr + '%'; 
+                document.getElementById('dash-dsr').className = `text-2xl font-bold tracking-tight ${dsr > 40 ? 'text-red-400 animate-danger' : 'text-emerald-400'}`; 
+            }
+            
+            // Allocation Tab Update
+            const container = document.getElementById('allocation-bucket-container');
+            if (container) {
+                const nT = inc * 0.5, wT = inc * 0.3, sT = inc * 0.2;
+                const nA = cFixedFull + cL, wA = mLkTotal;
+                const renderBucket = (title, subtitle, target, actual, type) => {
+                    const isBad = (type !== 'savings' && actual > target) || (type === 'savings' && actual < target);
+                    const colorClass = isBad ? 'text-red-500 animate-danger font-semibold' : 'text-emerald-600 font-semibold';
+                    const barColor = isBad ? 'bg-red-500' : (type === 'needs' ? 'bg-slate-700' : type === 'wants' ? 'bg-amber-400' : 'bg-emerald-500');
+                    const icon = isBad ? '<i class="fa-solid fa-triangle-exclamation mr-2 text-red-500"></i>' : '<i class="fa-solid fa-star text-yellow-400 star-spin mr-2"></i>';
+                    return `<div class="relative"><div class="flex justify-between items-end mb-4"><div><h4 class="text-sm font-bold text-slate-700 uppercase tracking-wide">${title}</h4><p class="text-[11px] text-slate-400 font-medium">${subtitle}</p></div><div class="text-right"><span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wide">เป้า: ฿ ${formatMoney(target)}</span><br/><span class="text-lg ${colorClass} tracking-tight uppercase font-bold">${type === 'savings' ? 'เหลือจริง' : 'ใช้จริง'}: ฿ ${formatMoney(actual)}</span></div></div><div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden border border-slate-50"><div class="${barColor} h-full transition-all duration-700" style="width: ${inc > 0 ? Math.min(100, (actual/inc)*100) : 0}%"></div></div><p class="text-xs mt-4 font-semibold flex items-center ${colorClass}">${icon} ${type === 'savings' ? (actual < target ? `ขาดอีก ฿ ${formatMoney(target-actual)} ถึงเป้า 20%` : `ยอดเยี่ยม! ออมได้ตามเป้า`) : (actual > target ? `ใช้เกินแผนไป ฿ ${formatMoney(actual-target)}` : `บริหารได้ตามแผน`)}</p></div>`;
+                };
+                container.innerHTML = renderBucket('ถังชีพจร (Needs 50%)', 'บ้าน, รถ, หนี้, อาหาร, น้ำไฟ', nT, nA, 'needs') + renderBucket('ถังความสุข (Wants 30%)', 'กาแฟ, ช้อปปิ้ง, หวย, Subs', wT, wA, 'wants') + renderBucket('ถังอนาคต (Savings 20%)', 'แบ่งฉุกเฉิน 10% และ ลงทุน 10%', sT, netVal, 'savings');
+            }
+            
+            // Wealth Update
+            const iT = inc * 0.1;
+            if(document.getElementById('wealth-invest-amount')) document.getElementById('wealth-invest-amount').innerText = formatMoney(iT);
+            if(document.getElementById('wealth-low')) document.getElementById('wealth-low').innerText = '฿ ' + formatMoney(iT * ((Math.pow(1 + 0.03/12, 120) - 1) / (0.03/12)));
+            if(document.getElementById('wealth-med')) document.getElementById('wealth-med').innerText = '฿ ' + formatMoney(iT * ((Math.pow(1 + 0.07/12, 120) - 1) / (0.07/12)));
+            if(document.getElementById('wealth-high')) document.getElementById('wealth-high').innerText = '฿ ' + formatMoney(iT * ((Math.pow(1 + 0.10/12, 120) - 1) / (0.10/12)));
+        }
+
+        function updateUI() {
+            document.querySelectorAll('.display-user-name').forEach(e => e.innerText = profile.name || 'CEO');
+            const badge = document.getElementById('badge-premium');
+            const openRecBtn = document.getElementById('btn-open-record');
+            const trialUI = document.getElementById('trial-countdown');
+
+            if (profile.isPremium) {
+                badge.innerText = "VIP MEMBER"; badge.className = "px-5 py-2 rounded-full text-[10px] font-bold border tracking-wide bg-emerald-100 text-emerald-600 border-emerald-200 shadow-sm transition-all uppercase";
+                if(openRecBtn) openRecBtn.classList.remove('hidden');
+                document.querySelectorAll('.badge-lock').forEach(b => b.classList.add('hidden'));
+                if (profile.trialExpiry) { trialUI.classList.remove('hidden'); updateTrialTimer(); } else { trialUI.classList.add('hidden'); }
+            } else {
+                badge.innerText = "GUEST MODE"; badge.className = "px-5 py-2 rounded-full text-[10px] font-bold border tracking-wide bg-slate-100 text-slate-500 border-slate-200 shadow-sm transition-all uppercase";
+                if(openRecBtn) openRecBtn.classList.add('hidden');
+                document.querySelectorAll('.badge-lock').forEach(b => b.classList.remove('hidden'));
+                trialUI.classList.add('hidden');
+            }
+            
+            // Maps ALL inputs correctly including Lottery and Subs
+            const inputKeys = ['income', 'home', 'car', 'debt-credit', 'debt-personal', 'food', 'util-water', 'util-phone', 'coffee-p', 'coffee-f', 'shop-p', 'shop-f', 'lottery-p', 'subs-p'];
+            const kM = {
+                'inp-income':'income', 'inp-home':'fixedHome', 'inp-car':'fixedCar',
+                'inp-debt-credit':'fixedDebtCredit', 'inp-debt-personal':'fixedDebtPersonal',
+                'inp-food':'food', 'inp-util-water':'utilWater', 'inp-util-phone':'utilPhone',
+                'inp-coffee-p':'coffeePrice', 'inp-coffee-f':'coffeeFreq',
+                'inp-shop-p':'shopPrice', 'inp-shop-f':'shopFreq',
+                'inp-lottery-p':'lotteryPrice', 'inp-subs-p':'subsPrice'
+            };
+
+            inputKeys.forEach(k => {
+                const el = document.getElementById(`inp-${k}`);
+                if (el) { el.value = profile[kM[`inp-${k}`]] || ''; }
+            });
+            
+            calculateDashboard();
+            window.switchTab(activeTab); 
+        }
+
+        function updateTrialTimer() {
+            if (!profile.trialExpiry) return;
+            const diff = profile.trialExpiry - Date.now();
+            if (diff <= 0) { checkTrialStatus(); return; }
+            const h = Math.floor(diff / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const timerEl = document.getElementById('trial-time-left');
+            if(timerEl) timerEl.innerText = `${h}ชม. ${m}นาที`;
+        }
+        setInterval(updateTrialTimer, 60000);
+
+        function renderHistory() {
+            const fC = document.getElementById('graph-fixed'), lC = document.getElementById('graph-living');
+            const lkC = document.getElementById('graph-leaks'), sC = document.getElementById('graph-savings');
+            const sSummary = document.getElementById('tracking-stats-summary');
+            
+            if (!fC || !lC || !lkC || !sC || !sSummary) return;
+            if (historyData.length === 0) { 
+                [fC, lC, lkC, sC].forEach(c => c.innerHTML = `<div class="h-full flex items-center justify-center text-[10px] text-slate-400 border border-dashed border-slate-200 rounded-[20px]">ไม่มีข้อมูล</div>`); 
+                return; 
+            }
+            
+            const data = historyData.slice(-6);
+            const latest = historyData[historyData.length-1];
+            const prev = historyData.length > 1 ? historyData[historyData.length-2] : null;
+
+            const calcStats = (curr, old, type) => {
+                if (!old) return { t: '', c: 'text-slate-400', i: '', r: 'เดือนแรกที่บันทึก' };
+                const d = ((curr - old) / old) * 100;
+                const isGood = type === 'savings' ? d >= 0 : d <= 0;
+                const starIcon = (isGood && d !== 0) ? '<i class="fa-solid fa-star text-yellow-400 star-spin ml-1 text-[10px]"></i>' : '';
+                let reason = d > 0 ? (type === 'savings' ? "ออมได้เพิ่มขึ้น วินัยยอดเยี่ยม!" : `รายจ่ายเพิ่มขึ้น ควรหาทางลด`) : (d < 0 ? (type === 'savings' ? "ออมลดลง พยายามอุดรอยรั่วใหม่นะ" : `รายจ่ายลดลง ยอดเยี่ยมมาก!`) : "รักษาระดับได้คงที่");
+                return { t: (d > 0 ? '+' : '') + Math.round(d) + '%', c: isGood ? 'text-emerald-600 font-bold' : 'text-red-500 font-bold animate-danger', i: starIcon, r: reason };
+            };
+
+            const fS = calcStats(latest.fixed, prev?.fixed, 'fixed');
+            const lkS = calcStats(latest.leaks, prev?.leaks, 'leaks');
+            const lS = calcStats(latest.living, prev?.living, 'living');
+            const sS = calcStats(latest.savings, prev?.savings, 'savings');
+
+            sSummary.innerHTML = `
+                <div class="bg-slate-50 p-4 rounded-3xl border border-slate-100 shadow-inner"><p class="text-[9px] font-bold text-slate-400 uppercase mb-1 tracking-wide">Fixed</p><p class="text-sm ${fS.c} tracking-tight">${fS.t}${fS.i}</p><p class="text-[9px] text-slate-500 font-medium leading-tight mt-1.5">${fS.r}</p></div>
+                <div class="bg-slate-50 p-4 rounded-3xl border border-slate-100 shadow-inner"><p class="text-[9px] font-bold text-slate-400 uppercase mb-1 tracking-wide">Leaks</p><p class="text-sm ${lkS.c} tracking-tight">${lkS.t}${lkS.i}</p><p class="text-[9px] text-slate-500 font-medium leading-tight mt-1.5">${lkS.r}</p></div>
+                <div class="bg-slate-50 p-4 rounded-3xl border border-slate-100 shadow-inner"><p class="text-[9px] font-bold text-slate-400 uppercase mb-1 tracking-wide">Living</p><p class="text-sm ${lS.c} tracking-tight">${lS.t}${lS.i}</p><p class="text-[9px] text-slate-500 font-medium leading-tight mt-1.5">${lS.r}</p></div>
+                <div class="bg-slate-50 p-4 rounded-3xl border border-slate-100 shadow-inner"><p class="text-[9px] font-bold text-slate-400 uppercase mb-1 tracking-wide">Savings</p><p class="text-sm ${sS.c} tracking-tight">${sS.t}${sS.i}</p><p class="text-[9px] text-slate-500 font-medium leading-tight mt-1.5">${sS.r}</p></div>
+            `;
+
+            const renderG = (container, key, color) => {
+                const max = Math.max(...data.map(d => d[key] || 0), 1000);
+                let html = `<div class="flex items-end justify-start h-full px-1 gap-1.5 relative w-full">`;
+                data.forEach((d) => {
+                    const val = d[key] || 0;
+                    const h = Math.max(5, (val / max) * 100);
+                    html += `<div class="flex-1 flex flex-col items-center h-full justify-end group z-10"><div class="w-full max-w-[28px] ${color} rounded-t-xl shadow-sm relative transition-all duration-700" style="height: ${h}%"><div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 text-[9px] font-semibold transition-opacity whitespace-nowrap bg-slate-800 text-white px-2 py-1 rounded-lg z-30">฿ ${formatMoney(val)}</div></div><span class="text-[9px] font-medium text-slate-400 mt-2 uppercase tracking-wide">${d.month.split(' ')[0]}</span></div>`;
+                });
+                container.innerHTML = html + `</div>`;
+            };
+
+            renderG(fC, 'fixed', 'bg-slate-700');
+            renderG(lC, 'living', 'bg-blue-500');
+            renderG(lkC, 'leaks', 'bg-red-400');
+            renderG(sC, 'savings', 'bg-emerald-500');
+        }
+
+        function generateAIAdvice() {
+            const inc = safeNum(profile.income); if (inc <= 0) return;
+            const cF = safeNum(profile.fixedHome) + safeNum(profile.fixedCar) + safeNum(profile.fixedDebtCredit) + safeNum(profile.fixedDebtPersonal);
+            const cL = safeNum(profile.food) + safeNum(profile.utilWater) + safeNum(profile.utilPhone);
+            const mLk = (safeNum(profile.coffeePrice)*safeNum(profile.coffeeFreq)*4.3) + (safeNum(profile.shopPrice)*safeNum(profile.shopFreq)) + (safeNum(profile.lotteryPrice)*2) + safeNum(profile.subsPrice);
+            const netVal = inc - (cF + cL + mLk);
+            
+            const sEl = document.getElementById('ai-summary-status');
+            const aEl = document.getElementById('ai-main-advice');
+            const actionEl = document.getElementById('ai-action-items');
+            if (!sEl || !aEl || !actionEl) return;
+            
+            actionEl.innerHTML = '';
+            const isCritical = netVal < 0;
+            
+            sEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full ${isCritical ? 'bg-red-500' : 'bg-emerald-400'} animate-pulse"></span> ${isCritical ? 'วิกฤตเงินติดลบ' : 'ปกติ'}`;
+            sEl.className = `inline-flex items-center gap-3 px-5 py-2.5 rounded-2xl text-[11px] font-bold uppercase tracking-wide ${isCritical ? 'bg-red-500/20 text-red-300' : 'bg-emerald-500/20 text-emerald-300'}`;
+            
+            aEl.innerHTML = isCritical ? `คุณมีกระแสเงินสดติดลบ <b class="font-bold">฿ ${formatMoney(Math.abs(netVal))}</b> ต่อเดือน! ต้องรีบตัดรายจ่ายชั่วคราว (Wants) ทันที` : `กระแสเงินสดคุณคือ <b class="font-bold">฿ ${formatMoney(netVal)}</b> แนะนำให้รักษาความสม่ำเสมอในการออมและลงทุนทบต้นครับ`;
+            
+            if(isCritical) actionEl.innerHTML += `<div class="bg-red-500/10 p-5 rounded-[24px] border border-red-500/20 text-red-300 text-xs font-medium leading-relaxed">⚠️ คุณกำลังใช้เงินเกินตัว รีบติดต่อ LINE เพื่อขอรับแผนแก้หนี้ด่วนครับ</div>`;
+        }
+
+        // --- Core Init ---
+        async function initApp() {
+            document.getElementById('screen-loading').style.display = 'flex';
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(authInst, __initial_auth_token);
+                } else {
+                    await signInAnonymously(authInst);
+                }
+                
+                onAuthStateChanged(authInst, (u) => {
+                    userObj = u;
+                    if (u) {
+                        onSnapshot(doc(dbInst, 'artifacts', appCollId, 'users', u.uid, 'data', 'profile'), (snap) => {
+                            if (snap.exists()) { 
+                                profile = { ...profile, ...snap.data() }; 
+                                checkTrialStatus();
+                                updateUI(); 
+                            }
+                            checkRoute();
+                        });
+                        onSnapshot(collection(dbInst, 'artifacts', appCollId, 'users', u.uid, 'history'), (snap) => {
+                            historyData = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                            historyData.sort((a, b) => a.timestamp - b.timestamp);
+                            if(activeTab === 'tracking') renderHistory();
+                        });
+                        onSnapshot(doc(dbInst, 'artifacts', appCollId, 'public', 'data', 'settings', 'config'), (snap) => {
+                            if (snap.exists()) { configData = { ...configData, ...snap.data() }; }
+                        });
+                    }
+                });
+            } catch (err) { 
+                console.error("Firebase Init Error:", err); 
+            }
+        }
+
+        // --- Global Window Bindings for HTML ---
+        window.openPaywall = () => document.getElementById('modal-paywall').classList.remove('hidden');
+        window.closePaywall = () => document.getElementById('modal-paywall').classList.add('hidden');
+        
+        window.openRecord = () => {
+            const modal = document.getElementById('modal-record'); 
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            
+            // Calculate current values for the summary in the modal
+            const cF = safeNum(profile.fixedHome) + safeNum(profile.fixedCar) + safeNum(profile.fixedDebtCredit) + safeNum(profile.fixedDebtPersonal);
+            const cL = safeNum(profile.food) + safeNum(profile.utilWater) + safeNum(profile.utilPhone);
+            const cLK = (safeNum(profile.coffeePrice)*safeNum(profile.coffeeFreq)*4.3) + (safeNum(profile.shopPrice)*safeNum(profile.shopFreq)) + (safeNum(profile.lotteryPrice)*2) + safeNum(profile.subsPrice);
+            
+            document.getElementById('rec-fixed-val').innerText = '฿ ' + formatMoney(cF);
+            document.getElementById('rec-living-val').innerText = '฿ ' + formatMoney(cL);
+            document.getElementById('rec-leak-val').innerText = '฿ ' + formatMoney(cLK);
+            
+            const d = new Date(); 
+            document.getElementById('rec-date').value = `${d.getFullYear()}-${(d.getMonth()+1).toString().padStart(2, '0')}`;
+        };
+        
+        window.closeRecord = () => { 
+            const m = document.getElementById('modal-record'); 
+            if (m) m.classList.add('hidden'); 
+        };
+
+        window.saveRecord = async () => {
+            if (!userObj) return alert("กรุณาเข้าสู่ระบบก่อนครับ");
+            const dVal = document.getElementById('rec-date').value;
+            const sAct = safeNum(document.getElementById('rec-savings-actual').value);
+            
+            if (!dVal) return alert("กรุณาเลือกเดือนครับ");
+            
+            // Re-calculate accurately for History
+            const nF = safeNum(profile.fixedHome) + safeNum(profile.fixedCar) + safeNum(profile.fixedDebtCredit) + safeNum(profile.fixedDebtPersonal);
+            const nL = safeNum(profile.food) + safeNum(profile.utilWater) + safeNum(profile.utilPhone);
+            const nLK = (safeNum(profile.coffeePrice)*safeNum(profile.coffeeFreq)*4.3) + (safeNum(profile.shopPrice)*safeNum(profile.shopFreq)) + (safeNum(profile.lotteryPrice)*2) + safeNum(profile.subsPrice);
+            
+            const d = new Date(dVal + "-01");
+            const months = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+            const monthStr = `${months[d.getMonth()]} ${(d.getFullYear()+543).toString().substr(-2)}`;
+            
+            try {
+                await setDoc(doc(dbInst, 'artifacts', appCollId, 'users', userObj.uid, 'history', `${d.getFullYear()}-${(d.getMonth()+1).toString().padStart(2, '0')}`), { 
+                    month: monthStr, 
+                    timestamp: d.getTime(), 
+                    fixed: nF, 
+                    living: nL, 
+                    leaks: nLK, 
+                    savings: sAct 
+                }, { merge: true });
+                alert("บันทึกความก้าวหน้าสำเร็จ! คุณสามารถดูแนวโน้มได้ที่แท็บ ติดตามผล"); 
+                window.closeRecord();
+            } catch (e) {
+                console.error(e);
+                alert("เกิดข้อผิดพลาด กรุณาลองใหม่");
+            }
+        };
+
+        window.switchTab = (tabId) => {
+            if (!profile.isPremium && tabId !== 'audit') { 
+                window.openPaywall(); 
+                return; 
+            }
+            activeTab = tabId;
+            
+            ['audit', 'allocation', 'tracking', 'ai', 'wealth'].forEach(t => {
+                const b = document.getElementById(`tabbtn-${t}`);
+                const c = document.getElementById(`tabcontent-${t}`);
+                if(b) b.className = 'tab-btn tab-inactive relative'; 
+                if(c) c.classList.add('hidden');
+            });
+            
+            const overlay = document.getElementById('premium-locked-overlay'); 
+            if(overlay) overlay.classList.add('hidden');
+            
+            const activeBtn = document.getElementById(`tabbtn-${tabId}`); 
+            if (activeBtn) activeBtn.className = 'tab-btn tab-active relative';
+            
+            if (profile.isPremium) {
+                const content = document.getElementById(`tabcontent-${tabId}`); 
+                if(content) content.classList.remove('hidden');
+                
+                if (tabId === 'ai') generateAIAdvice(); 
+                if (tabId === 'tracking') renderHistory();
+            } else if (tabId === 'audit') {
+                const content = document.getElementById(`tabcontent-audit`); 
+                if(content) content.classList.remove('hidden');
+            } else { 
+                if(overlay) overlay.classList.remove('hidden'); 
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- Action Listeners ---
+        document.getElementById('btn-register-action').addEventListener('click', async () => {
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            if (!name || !email) return alert("กรุณาระบุชื่อและอีเมลให้ครบถ้วนครับ");
+            
+            profile.name = name; 
+            profile.email = email; 
+            profile.isRegistered = true;
+            
+            if (userObj) {
+                await setDoc(doc(dbInst, 'artifacts', appCollId, 'users', userObj.uid, 'data', 'profile'), profile, { merge: true });
+            }
+        });
+
+        // Real-time Input Saving Mapping logic
+        document.querySelectorAll('.data-input').forEach(input => {
+            input.addEventListener('input', () => {
+                const kM = { 
+                    'inp-income':'income', 
+                    'inp-home':'fixedHome', 
+                    'inp-car':'fixedCar', 
+                    'inp-debt-credit':'fixedDebtCredit', 
+                    'inp-debt-personal':'fixedDebtPersonal', 
+                    'inp-food':'food', 
+                    'inp-util-water':'utilWater', 
+                    'inp-util-phone':'utilPhone', 
+                    'inp-coffee-p':'coffeePrice', 
+                    'inp-coffee-f':'coffeeFreq', 
+                    'inp-shop-p':'shopPrice', 
+                    'inp-shop-f':'shopFreq',
+                    'inp-lottery-p':'lotteryPrice',
+                    'inp-subs-p':'subsPrice'
+                };
+                
+                profile[kM[input.id]] = safeNum(input.value); 
+                calculateDashboard();
+                
+                clearTimeout(window.saveTimeoutId);
+                window.saveTimeoutId = setTimeout(async () => { 
+                    if (userObj) await setDoc(doc(dbInst, 'artifacts', appCollId, 'users', userObj.uid, 'data', 'profile'), profile, { merge: true }); 
+                }, 1000);
+            });
+        });
+
+        document.getElementById('btn-trial-action').addEventListener('click', async () => {
+            if (!userObj) return alert("กรุณาลงทะเบียนเข้าสู่ระบบก่อนครับ");
+            if (profile.hasUsedTrial) return alert("คุณเคยใช้สิทธิ์ทดลองใช้งานไปแล้วครับ");
+            
+            const exp = Date.now() + (24 * 60 * 60 * 1000);
+            profile.isPremium = true; 
+            profile.trialExpiry = exp; 
+            profile.hasUsedTrial = true;
+            
+            await setDoc(doc(dbInst, 'artifacts', appCollId, 'users', userObj.uid, 'data', 'profile'), { 
+                isPremium: true, 
+                trialExpiry: exp, 
+                hasUsedTrial: true 
+            }, { merge: true });
+            
+            alert("🔓 เปิดสิทธิ์ทดลองใช้ Premium 1 วันสำเร็จ!"); 
+            window.closePaywall(); 
+            updateUI();
+        });
+
+        document.getElementById('btn-line-link-action').addEventListener('click', () => window.open(configData.lineLink, '_blank'));
+        document.getElementById('btn-admin-access').addEventListener('click', () => { document.getElementById('screen-auth').style.display = 'none'; document.getElementById('screen-admin').style.display = 'block'; });
+        document.getElementById('btn-admin-close').addEventListener('click', checkRoute);
+        
+        document.getElementById('btn-admin-save').addEventListener('click', async () => {
+            const newCfg = { 
+                price: safeNum(document.getElementById('admin-price').value), 
+                lineLink: document.getElementById('admin-webhook').value // Not using configData.lineLink, saving from input
+            };
+            await setDoc(doc(dbInst, 'artifacts', appCollId, 'public', 'data', 'settings', 'config'), newCfg, {merge:true});
+            alert("บันทึกการตั้งค่าแอดมินเรียบร้อย!"); 
+            checkRoute();
+        });
+
+        // Initialize App on DOM Load
+        window.addEventListener('DOMContentLoaded', () => {
+            initApp();
+        });
+    </script>
+</body>
+</html>
